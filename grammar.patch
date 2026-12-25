@@ -1,0 +1,68 @@
+--- a/grammar.js
++++ b/grammar.js
+@@ -169,6 +169,8 @@
+         [$._simple_formal_parameter, $.assignable_expression],
+         // [$._type_name, $._primary, $.assignable_expression],
+         [$.method_invocation, $.selector],
++        // `f()` and `x!` are complete expressions and also callees: `f()()`, `x!()`.
++        [$._postfix_expression, $.method_invocation],
+         [$.function_expression_body, $._block_function_expression_body],
+         // [$._type_name, $.assignable_expression],
+         // [$._type_name, $.function_signature],
+@@ -198,6 +200,7 @@
+         // Cascade counterparts: `?[` overlaps the ternary, and a trailing `!`
+         // may belong to the section or to the next selector.
+         [$._cascade_body, $._cs_call],
++        [$._cascade_body, $._cs_null_assertion],
+         [$._cascade_body, $._cs_conditional_index_selector],
+         // Both heads accept a bare `final`/`const`/`var`; the next token
+         // decides — `Function` takes the no-type head, anything else the typed
+@@ -1135,7 +1138,12 @@
+         //   3. `receiver?.name(args)`   — the same, null-aware (`?.`).
+         //   4. `receiver[i](args)`      — a call on an index expression.
+         //   5. `receiver?[i](args)`     — the same, null-aware.
++        //   6. `receiver(args)(args)`   — a call on the result of a call.
++        //   7. `receiver!(args)`        — a call on a null-asserted value.
+         //
++        // In shapes 6 and 7 the callee is the inner `method_invocation` or
++        // `null_assertion_expression`, in the same `function` field.
++        //
+         // For shapes 2-5 we glue the receiver and the `.name` / `[i]` part
+         // together into one piece (via the `_mi_*` rules below) so the whole call
+         // is a single node. Receivers nest, so `obj.a().b()` and `a[0][1]()`
+@@ -1161,6 +1169,17 @@
+                 field('function', alias($._mi_conditional_index_selector, $.conditional_assignable_selector)),
+                 field('arguments', $.argument_part)
+             )),
++            // No dynamic precedence of its own: each further call then weighs the
++            // same as a `selector` after a `constructor_invocation`, so
++            // `List<int>.generate(1)()` keeps its constructor reading.
++            seq(
++                field('function', $.method_invocation),
++                field('arguments', $.argument_part)
++            ),
++            prec.dynamic(1, seq(
++                field('function', alias($._mi_null_assertion, $.null_assertion_expression)),
++                field('arguments', $.argument_part)
++            )),
+         ),
+ 
+         // `receiver.name` (and `receiver?.name`) folded into one selector node.
+@@ -1456,8 +1475,16 @@
+         ),
+ 
+         _cs_call: $ => seq(
+-            field('function', $._cascade_operand),
++            field('function', choice(
++                $._cascade_operand,
++                alias($._cs_null_assertion, $.null_assertion_expression)
++            )),
+             field('arguments', $.argument_part)
++        ),
++        // Cascade counterpart of `_mi_null_assertion`, only as a callee: `..a!()`.
++        _cs_null_assertion: $ => seq(
++            $._cascade_operand,
++            repeat1(alias('!', $.null_assertion_operator))
+         ),
+         _cs_unconditional_selector: $ => seq(
+             $._cascade_operand,

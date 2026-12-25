@@ -1,0 +1,4 @@
+include grammar.js grammar.patch tree-sitter.json NOTICE.md LICENSE LICENSE.tree-sitter
+include src/grammar.json src/node-types.json
+recursive-include src/tree_sitter *.h
+recursive-include test/corpus *.txt

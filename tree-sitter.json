@@ -1,0 +1,41 @@
+{
+  "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/config.schema.json",
+  "grammars": [
+    {
+      "name": "dart_orchard",
+      "camelcase": "DartOrchard",
+      "title": "Dart",
+      "scope": "source.dart",
+      "file-types": [
+        "dart"
+      ],
+      "injection-regex": "^dart$",
+      "class-name": "TreeSitterDartOrchard"
+    }
+  ],
+  "metadata": {
+    "version": "0.7.1",
+    "license": "MIT",
+    "description": "Parser for Dart files",
+    "authors": [
+      {
+        "name": "Tim Whiting",
+        "email": "tim@whitings.org"
+      }
+    ],
+    "links": {
+      "repository": "https://codeberg.org/grammar-orchard/tree-sitter-dart-orchard",
+      "upstream": "https://github.com/cfping/tree-sitter-dart",
+      "github_mirror": "https://github.com/grammar-orchard/tree-sitter-dart-orchard"
+    }
+  },
+  "bindings": {
+    "c": true,
+    "go": true,
+    "node": true,
+    "python": true,
+    "rust": true,
+    "swift": true,
+    "zig": false
+  }
+}

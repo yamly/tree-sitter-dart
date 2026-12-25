@@ -1,0 +1,817 @@
+================================================================================
+Call on a call result
+================================================================================
+
+void main() {
+  f()();
+}
+
+--------------------------------------------------------------------------------
+
+(program
+  (function_declaration
+    signature: (function_signature
+      (void_type)
+      name: (identifier)
+      (formal_parameter_list))
+    body: (function_body
+      (block
+        (expression_statement
+          (method_invocation
+            function: (method_invocation
+              function: (identifier)
+              arguments: (argument_part
+                (arguments)))
+            arguments: (argument_part
+              (arguments))))))))
+
+================================================================================
+Three calls in a row
+================================================================================
+
+void main() {
+  f()()();
+}
+
+--------------------------------------------------------------------------------
+
+(program
+  (function_declaration
+    signature: (function_signature
+      (void_type)
+      name: (identifier)
+      (formal_parameter_list))
+    body: (function_body
+      (block
+        (expression_statement
+          (method_invocation
+            function: (method_invocation
+              function: (method_invocation
+                function: (identifier)
+                arguments: (argument_part
+                  (arguments)))
+              arguments: (argument_part
+                (arguments)))
+            arguments: (argument_part
+              (arguments))))))))
+
+================================================================================
+Call on the result of a method call
+================================================================================
+
+void main() {
+  a.b()();
+}
+
+--------------------------------------------------------------------------------
+
+(program
+  (function_declaration
+    signature: (function_signature
+      (void_type)
+      name: (identifier)
+      (formal_parameter_list))
+    body: (function_body
+      (block
+        (expression_statement
+          (method_invocation
+            function: (method_invocation
+              function: (unconditional_assignable_selector
+                (identifier)
+                (assignable_operator)
+                (identifier))
+              arguments: (argument_part
+                (arguments)))
+            arguments: (argument_part
+              (arguments))))))))
+
+================================================================================
+Column builder in a getter body
+================================================================================
+
+class T {
+  TextColumn get name => text().withLength(min: 1)();
+  TextColumn get id => text()();
+}
+
+--------------------------------------------------------------------------------
+
+(program
+  (class_definition
+    name: (identifier)
+    body: (class_body
+      (method_declaration
+        signature: (method_signature
+          (getter_signature
+            (type_identifier)
+            name: (identifier)))
+        body: (function_body
+          (method_invocation
+            function: (method_invocation
+              function: (unconditional_assignable_selector
+                (method_invocation
+                  function: (identifier)
+                  arguments: (argument_part
+                    (arguments)))
+                (assignable_operator)
+                (identifier))
+              arguments: (argument_part
+                (arguments
+                  (named_argument
+                    (label
+                      (identifier))
+                    (decimal_integer_literal)))))
+            arguments: (argument_part
+              (arguments)))))
+      (method_declaration
+        signature: (method_signature
+          (getter_signature
+            (type_identifier)
+            name: (identifier)))
+        body: (function_body
+          (method_invocation
+            function: (method_invocation
+              function: (identifier)
+              arguments: (argument_part
+                (arguments)))
+            arguments: (argument_part
+              (arguments))))))))
+
+================================================================================
+Call on a null-asserted name
+================================================================================
+
+void main() {
+  onTap!();
+}
+
+--------------------------------------------------------------------------------
+
+(program
+  (function_declaration
+    signature: (function_signature
+      (void_type)
+      name: (identifier)
+      (formal_parameter_list))
+    body: (function_body
+      (block
+        (expression_statement
+          (method_invocation
+            function: (null_assertion_expression
+              (identifier)
+              (null_assertion_operator))
+            arguments: (argument_part
+              (arguments))))))))
+
+================================================================================
+Call on a null-asserted member
+================================================================================
+
+void main() {
+  a.b!();
+}
+
+--------------------------------------------------------------------------------
+
+(program
+  (function_declaration
+    signature: (function_signature
+      (void_type)
+      name: (identifier)
+      (formal_parameter_list))
+    body: (function_body
+      (block
+        (expression_statement
+          (method_invocation
+            function: (null_assertion_expression
+              (unconditional_assignable_selector
+                (identifier)
+                (assignable_operator)
+                (identifier))
+              (null_assertion_operator))
+            arguments: (argument_part
+              (arguments))))))))
+
+================================================================================
+Call on a null-aware, null-asserted member
+================================================================================
+
+void main() {
+  a?.b!(x);
+}
+
+--------------------------------------------------------------------------------
+
+(program
+  (function_declaration
+    signature: (function_signature
+      (void_type)
+      name: (identifier)
+      (formal_parameter_list))
+    body: (function_body
+      (block
+        (expression_statement
+          (method_invocation
+            function: (null_assertion_expression
+              (conditional_assignable_selector
+                (identifier)
+                (assignable_operator)
+                (identifier))
+              (null_assertion_operator))
+            arguments: (argument_part
+              (arguments
+                (argument
+                  (identifier))))))))))
+
+================================================================================
+Call on a null-asserted index
+================================================================================
+
+void main() {
+  a[0]!();
+}
+
+--------------------------------------------------------------------------------
+
+(program
+  (function_declaration
+    signature: (function_signature
+      (void_type)
+      name: (identifier)
+      (formal_parameter_list))
+    body: (function_body
+      (block
+        (expression_statement
+          (method_invocation
+            function: (null_assertion_expression
+              (unconditional_assignable_selector
+                (identifier)
+                (index_selector
+                  (decimal_integer_literal)))
+              (null_assertion_operator))
+            arguments: (argument_part
+              (arguments))))))))
+
+================================================================================
+Call on a null-asserted call result
+================================================================================
+
+void main() {
+  f()!();
+}
+
+--------------------------------------------------------------------------------
+
+(program
+  (function_declaration
+    signature: (function_signature
+      (void_type)
+      name: (identifier)
+      (formal_parameter_list))
+    body: (function_body
+      (block
+        (expression_statement
+          (method_invocation
+            function: (null_assertion_expression
+              (method_invocation
+                function: (identifier)
+                arguments: (argument_part
+                  (arguments)))
+              (null_assertion_operator))
+            arguments: (argument_part
+              (arguments))))))))
+
+================================================================================
+Null-asserted call chains go on
+================================================================================
+
+void main() {
+  onTap!().g()()[0];
+}
+
+--------------------------------------------------------------------------------
+
+(program
+  (function_declaration
+    signature: (function_signature
+      (void_type)
+      name: (identifier)
+      (formal_parameter_list))
+    body: (function_body
+      (block
+        (expression_statement
+          (unconditional_assignable_selector
+            (method_invocation
+              function: (method_invocation
+                function: (unconditional_assignable_selector
+                  (method_invocation
+                    function: (null_assertion_expression
+                      (identifier)
+                      (null_assertion_operator))
+                    arguments: (argument_part
+                      (arguments)))
+                  (assignable_operator)
+                  (identifier))
+                arguments: (argument_part
+                  (arguments)))
+              arguments: (argument_part
+                (arguments)))
+            (index_selector
+              (decimal_integer_literal))))))))
+
+================================================================================
+Generic call on a call result
+================================================================================
+
+void main() {
+  f<int>()<String>(x);
+}
+
+--------------------------------------------------------------------------------
+
+(program
+  (function_declaration
+    signature: (function_signature
+      (void_type)
+      name: (identifier)
+      (formal_parameter_list))
+    body: (function_body
+      (block
+        (expression_statement
+          (method_invocation
+            function: (method_invocation
+              function: (identifier)
+              arguments: (argument_part
+                (type_arguments
+                  (type_identifier))
+                (arguments)))
+            arguments: (argument_part
+              (type_arguments
+                (type_identifier))
+              (arguments
+                (argument
+                  (identifier))))))))))
+
+================================================================================
+Generic call on a null-asserted value
+================================================================================
+
+void main() {
+  onTap!<int>(1);
+}
+
+--------------------------------------------------------------------------------
+
+(program
+  (function_declaration
+    signature: (function_signature
+      (void_type)
+      name: (identifier)
+      (formal_parameter_list))
+    body: (function_body
+      (block
+        (expression_statement
+          (method_invocation
+            function: (null_assertion_expression
+              (identifier)
+              (null_assertion_operator))
+            arguments: (argument_part
+              (type_arguments
+                (type_identifier))
+              (arguments
+                (argument
+                  (decimal_integer_literal))))))))))
+
+================================================================================
+Awaited, returned and argument positions
+================================================================================
+
+void main() {
+  g(await onTap!(), f()(), k: a.b!());
+}
+
+--------------------------------------------------------------------------------
+
+(program
+  (function_declaration
+    signature: (function_signature
+      (void_type)
+      name: (identifier)
+      (formal_parameter_list))
+    body: (function_body
+      (block
+        (expression_statement
+          (method_invocation
+            function: (identifier)
+            arguments: (argument_part
+              (arguments
+                (argument
+                  (unary_expression
+                    (await_expression
+                      (method_invocation
+                        function: (null_assertion_expression
+                          (identifier)
+                          (null_assertion_operator))
+                        arguments: (argument_part
+                          (arguments))))))
+                (argument
+                  (method_invocation
+                    function: (method_invocation
+                      function: (identifier)
+                      arguments: (argument_part
+                        (arguments)))
+                    arguments: (argument_part
+                      (arguments))))
+                (named_argument
+                  (label
+                    (identifier))
+                  (method_invocation
+                    function: (null_assertion_expression
+                      (unconditional_assignable_selector
+                        (identifier)
+                        (assignable_operator)
+                        (identifier))
+                      (null_assertion_operator))
+                    arguments: (argument_part
+                      (arguments))))))))))))
+
+================================================================================
+Cascade: call on a call result
+================================================================================
+
+void main() {
+  c..a()()..d();
+}
+
+--------------------------------------------------------------------------------
+
+(program
+  (function_declaration
+    signature: (function_signature
+      (void_type)
+      name: (identifier)
+      (formal_parameter_list))
+    body: (function_body
+      (block
+        (expression_statement
+          (cascade_expression
+            target: (identifier)
+            (unconditional_cascade_section
+              (assignable_operator)
+              (method_invocation
+                function: (method_invocation
+                  function: (cascade_selector
+                    (identifier))
+                  arguments: (argument_part
+                    (arguments)))
+                arguments: (argument_part
+                  (arguments))))
+            (unconditional_cascade_section
+              (assignable_operator)
+              (method_invocation
+                function: (cascade_selector
+                  (identifier))
+                arguments: (argument_part
+                  (arguments))))))))))
+
+================================================================================
+Cascade: call on a null-asserted member
+================================================================================
+
+void main() {
+  c..a!()..b.d!(x);
+}
+
+--------------------------------------------------------------------------------
+
+(program
+  (function_declaration
+    signature: (function_signature
+      (void_type)
+      name: (identifier)
+      (formal_parameter_list))
+    body: (function_body
+      (block
+        (expression_statement
+          (cascade_expression
+            target: (identifier)
+            (unconditional_cascade_section
+              (assignable_operator)
+              (method_invocation
+                function: (null_assertion_expression
+                  (cascade_selector
+                    (identifier))
+                  (null_assertion_operator))
+                arguments: (argument_part
+                  (arguments))))
+            (unconditional_cascade_section
+              (assignable_operator)
+              (method_invocation
+                function: (null_assertion_expression
+                  (unconditional_assignable_selector
+                    (cascade_selector
+                      (identifier))
+                    (assignable_operator)
+                    (identifier))
+                  (null_assertion_operator))
+                arguments: (argument_part
+                  (arguments
+                    (argument
+                      (identifier))))))))))))
+
+================================================================================
+Call after a generic named constructor stays on the constructor
+================================================================================
+
+void main() {
+  List<int>.generate(1)();
+}
+
+--------------------------------------------------------------------------------
+
+(program
+  (function_declaration
+    signature: (function_signature
+      (void_type)
+      name: (identifier)
+      (formal_parameter_list))
+    body: (function_body
+      (block
+        (expression_statement
+          (postfix_expression
+            (constructor_invocation
+              (type_identifier)
+              (type_arguments
+                (type_identifier))
+              (identifier)
+              (arguments
+                (argument
+                  (decimal_integer_literal))))
+            (selector
+              (argument_part
+                (arguments)))))))))
+
+================================================================================
+Control: negation
+================================================================================
+
+void main() {
+  !x;
+}
+
+--------------------------------------------------------------------------------
+
+(program
+  (function_declaration
+    signature: (function_signature
+      (void_type)
+      name: (identifier)
+      (formal_parameter_list))
+    body: (function_body
+      (block
+        (expression_statement
+          (unary_expression
+            (prefix_operator
+              (negation_operator))
+            (identifier)))))))
+
+================================================================================
+Control: negated call
+================================================================================
+
+void main() {
+  !x();
+}
+
+--------------------------------------------------------------------------------
+
+(program
+  (function_declaration
+    signature: (function_signature
+      (void_type)
+      name: (identifier)
+      (formal_parameter_list))
+    body: (function_body
+      (block
+        (expression_statement
+          (unary_expression
+            (prefix_operator
+              (negation_operator))
+            (method_invocation
+              function: (identifier)
+              arguments: (argument_part
+                (arguments)))))))))
+
+================================================================================
+Control: inequality
+================================================================================
+
+void main() {
+  a != b;
+}
+
+--------------------------------------------------------------------------------
+
+(program
+  (function_declaration
+    signature: (function_signature
+      (void_type)
+      name: (identifier)
+      (formal_parameter_list))
+    body: (function_body
+      (block
+        (expression_statement
+          (equality_expression
+            (identifier)
+            (equality_operator)
+            (identifier)))))))
+
+================================================================================
+Control: trailing null assertion
+================================================================================
+
+void main() {
+  x!;
+}
+
+--------------------------------------------------------------------------------
+
+(program
+  (function_declaration
+    signature: (function_signature
+      (void_type)
+      name: (identifier)
+      (formal_parameter_list))
+    body: (function_body
+      (block
+        (expression_statement
+          (null_assertion_expression
+            (identifier)
+            (null_assertion_operator)))))))
+
+================================================================================
+Control: index on a null-asserted value
+================================================================================
+
+void main() {
+  x![0];
+}
+
+--------------------------------------------------------------------------------
+
+(program
+  (function_declaration
+    signature: (function_signature
+      (void_type)
+      name: (identifier)
+      (formal_parameter_list))
+    body: (function_body
+      (block
+        (expression_statement
+          (unconditional_assignable_selector
+            (identifier)
+            (null_assertion_operator)
+            (index_selector
+              (decimal_integer_literal))))))))
+
+================================================================================
+Control: member call on a null-asserted value
+================================================================================
+
+void main() {
+  x!.y();
+}
+
+--------------------------------------------------------------------------------
+
+(program
+  (function_declaration
+    signature: (function_signature
+      (void_type)
+      name: (identifier)
+      (formal_parameter_list))
+    body: (function_body
+      (block
+        (expression_statement
+          (method_invocation
+            function: (unconditional_assignable_selector
+              (identifier)
+              (null_assertion_operator)
+              (assignable_operator)
+              (identifier))
+            arguments: (argument_part
+              (arguments))))))))
+
+================================================================================
+Control: comparison after a null assertion
+================================================================================
+
+void main() {
+  a! < b;
+}
+
+--------------------------------------------------------------------------------
+
+(program
+  (function_declaration
+    signature: (function_signature
+      (void_type)
+      name: (identifier)
+      (formal_parameter_list))
+    body: (function_body
+      (block
+        (expression_statement
+          (relational_expression
+            (null_assertion_expression
+              (identifier)
+              (null_assertion_operator))
+            (relational_operator)
+            (identifier)))))))
+
+================================================================================
+Control: type test with a record type
+================================================================================
+
+void main() {
+  x is! (int, int);
+}
+
+--------------------------------------------------------------------------------
+
+(program
+  (function_declaration
+    signature: (function_signature
+      (void_type)
+      name: (identifier)
+      (formal_parameter_list))
+    body: (function_body
+      (block
+        (expression_statement
+          (type_test_expression
+            (identifier)
+            (type_test
+              (is_operator)
+              (record_type
+                (record_type_field
+                  (type_identifier))
+                (record_type_field
+                  (type_identifier))))))))))
+
+================================================================================
+Control: conditional after a null assertion
+================================================================================
+
+void main() {
+  x! ? (a) : (b);
+}
+
+--------------------------------------------------------------------------------
+
+(program
+  (function_declaration
+    signature: (function_signature
+      (void_type)
+      name: (identifier)
+      (formal_parameter_list))
+    body: (function_body
+      (block
+        (expression_statement
+          (conditional_expression
+            (null_assertion_expression
+              (identifier)
+              (null_assertion_operator))
+            consequence: (parenthesized_expression
+              (identifier))
+            alternative: (parenthesized_expression
+              (identifier))))))))
+
+================================================================================
+Control: cascade section ending in a null assertion
+================================================================================
+
+void main() {
+  c..a!..b;
+}
+
+--------------------------------------------------------------------------------
+
+(program
+  (function_declaration
+    signature: (function_signature
+      (void_type)
+      name: (identifier)
+      (formal_parameter_list))
+    body: (function_body
+      (block
+        (expression_statement
+          (cascade_expression
+            target: (identifier)
+            (unconditional_cascade_section
+              (assignable_operator)
+              (cascade_selector
+                (identifier))
+              (null_assertion_operator))
+            (unconditional_cascade_section
+              (assignable_operator)
+              (cascade_selector
+                (identifier)))))))))

@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=77.0.3", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tree-sitter-dart-callfix"
+description = "Unofficial modified build of tree-sitter-dart-orchard 0.7.1 that also parses f()() and x!() calls. Not the upstream release."
+version = "0.1.0"
+keywords = ["incremental", "parsing", "tree-sitter", "dart"]
+classifiers = [
+  "Intended Audience :: Developers",
+  "Topic :: Software Development :: Compilers",
+  "Topic :: Text Processing :: Linguistic",
+  "Typing :: Typed",
+]
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE", "NOTICE.md", "LICENSE.tree-sitter"]
+readme = "README.md"
+
+[project.urls]
+"Original project" = "https://codeberg.org/grammar-orchard/tree-sitter-dart-orchard"
+
+[project.optional-dependencies]
+core = ["tree-sitter~=0.24"]
+
+[tool.cibuildwheel]
+build = "cp310-*"
+build-frontend = "build"
